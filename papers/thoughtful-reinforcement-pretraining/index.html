@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Thoughtful Approach to Data-Efficient Pretraining</title>
+  <meta name="description" content="TRIP (Thoughtful ReInforcement Pretraining): reasoning RL for data-efficient language model pretraining.">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+           max-width: 720px; margin: 10vh auto; padding: 0 16px; color: #222; background: #fff; line-height: 1.6; }
+    h1 { font-weight: 600; font-size: 1.9em; line-height: 1.25; margin-bottom: 0.4em; text-align: center; }
+    .authors, .affil { text-align: center; margin: 0.2em 0; }
+    .authors a { color: #1f4e9a; text-decoration: none; }
+    .authors a:hover { text-decoration: underline; }
+    .affil { color: #555; }
+    .links { text-align: center; margin: 1.5em 0 2em; }
+    .btn { display: inline-block; padding: 0.4em 1.1em; margin: 0 0.3em; border-radius: 999px;
+           background: #222; color: #fff; text-decoration: none; font-size: 0.95em; }
+    .btn.soon { background: #e8e8e8; color: #666; cursor: default; }
+    h2 { font-weight: 600; font-size: 1.25em; margin-top: 1.5em; }
+    p { text-align: justify; }
+    footer { margin-top: 3em; font-size: 0.9em; color: #777; text-align: center; }
+    footer a { color: #777; }
+  </style>
+</head>
+<body>
+  <h1>A Thoughtful Approach to Data-Efficient Pretraining</h1>
+  <p class="authors">
+    <a href="https://jackellishsieh.github.io/">Jack Hsieh</a>,&nbsp;
+    Neil Band,&nbsp;
+    Tengyu Ma,&nbsp;
+    Tatsunori Hashimoto
+  </p>
+  <p class="affil">Stanford University</p>
+
+  <div class="links">
+    <!-- ARXIV: when the paper is announced, replace this whole file with a redirect:
+         <meta http-equiv="refresh" content="0; url=https://arxiv.org/abs/XXXX.XXXXX"> -->
+    <span class="btn soon">arXiv (coming soon)</span>
+  </div>
+
+  <h2>Abstract</h2>
+  <p>
+    As the supply of compute has outpaced the growth of the human-written web, continued scaling of
+    language model pretraining requires data-efficient algorithms that learn more from a corpus. The
+    objective of compressing documents through next-token prediction has been highly successful, but
+    makes each prediction with a fixed amount of computation. Prior works have considered applying
+    reasoning reinforcement learning (RL) to pretraining as a data efficiency intervention, optimizing
+    chain-of-thought to unroll challenging next-token predictions and hence learn more from a given
+    document. However, these methods have required complex interventions to combat instability in text
+    prediction rewards and have not outperformed standard continued pretraining (CPT) in compressing
+    text. We introduce TRIP (Thoughtful ReInforcement Pretraining), which first warmstarts a text
+    prediction reward model with CPT, teaching it to robustly condition on thoughts. This enables a
+    simple, stable pretraining algorithm that alternates between reasoning RL and CPT using thoughts.
+    In data-constrained CPT on a corpus of machine learning papers, TRIP matches standard CPT given
+    1.94&times; more tokens. We observe favorable scaling along the axes of unique token count,
+    parameter count, and optimization steps, matching standard CPT given 3&times; more unique tokens at
+    8B parameters. Our results suggest a path to scaling data-constrained pretraining by directly
+    optimizing reasoning for compression.
+  </p>
+
+  <footer><a href="https://jackellishsieh.github.io/">jackellishsieh.github.io</a></footer>
+</body>
+</html>
