@@ -53,12 +53,10 @@ summary { cursor: pointer; color: var(--accent); width: fit-content; font-size: 
 .art figure { margin: 0; } .art figcaption { margin-top: .5em; } .art figcaption span { color: var(--soft); display: block; font-size: .93em; }
 .art img { display: block; width: 100%; height: auto; } .art .blank { margin: 0; aspect-ratio: 4 / 3; }
 
-/* Tablets and narrow windows: slightly larger text. */
-@media (min-width: 681px) { body { font-size: 17px; } }
-/* Computer screens: larger text again, with the page and thumbnails scaled up to match. */
+/* Computer screens: larger text, with the page and thumbnails scaled up to match. */
 @media (min-width: 900px) {
-  :root { --page: 970px; --col: 198px; --gap: 38px; }
-  body { font-size: 18px; }
+  :root { --page: 915px; --col: 187px; --gap: 36px; }
+  body { font-size: 17px; }
 }
 @media (max-width: 680px) {
   main { padding: 32px 20px 64px; }
