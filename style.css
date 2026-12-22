@@ -54,11 +54,11 @@ summary { cursor: pointer; color: var(--accent); width: fit-content; font-size: 
 .art img { display: block; width: 100%; height: auto; } .art .blank { margin: 0; aspect-ratio: 4 / 3; }
 
 /* Tablets and narrow windows: slightly larger text. */
-@media (min-width: 681px) { body { font-size: 18px; } }
+@media (min-width: 681px) { body { font-size: 17px; } }
 /* Computer screens: larger text again, with the page and thumbnails scaled up to match. */
 @media (min-width: 900px) {
-  :root { --page: 1075px; --col: 220px; --gap: 42px; }
-  body { font-size: 20px; }
+  :root { --page: 970px; --col: 198px; --gap: 38px; }
+  body { font-size: 18px; }
 }
 @media (max-width: 680px) {
   main { padding: 32px 20px 64px; }
