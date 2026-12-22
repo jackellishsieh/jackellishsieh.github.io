@@ -1,19 +1,96 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jack Hsieh</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-           max-width: 640px; margin: 15vh auto; padding: 0 16px; color: #222; background: #fff; line-height: 1.6; }
-    h1 { font-weight: 600; margin-bottom: 0.2em; }
-    p { color: #555; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Hsieh</title>
+<meta name="description" content="Jack Hsieh is a computer science student at Stanford working on natural language processing and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
-  <h1>Jack Hsieh</h1>
-  <p>Personal website — full site coming soon.</p>
-  <p><a href="papers/thoughtful-reinforcement-pretraining/">A Thoughtful Approach to Data-Efficient Pretraining</a> (2026)</p>
+<main>
+<header class="top">
+  <img class="photo" src="/assets/photo.jpg" width="176" height="176" alt="Jack Hsieh, smiling, in the arcade of Stanford's Main Quad">
+  <div>
+    <h1>Jack Hsieh</h1>
+    <p>Hi there! I'm a final-year BS and MS student in computer science at Stanford, where I do research in the Stanford NLP Group, advised by <a href="https://thashim.github.io/">Professor Tatsunori Hashimoto</a>. Before that, I worked on fair hiring with LLMs in the Stanford Theory Group, and on number theory before that. I'm applying to CS PhD programs this year!</p>
+    <div class="row contact"><span>jhsiehca [at] stanford [dot] edu</span><span><a href="https://scholar.google.com/citations?user=iPXo0LQAAAAJ&amp;hl=en">Google Scholar</a></span><span><a href="https://x.com/jackellishsieh">Twitter</a></span></div>
+    <nav class="row jump" aria-label="Sections"><span><a href="#publications">Publications</a></span><span><a href="#miscellany">Miscellany</a></span></nav>
+  </div>
+</header>
+
+<section id="research">
+<h2>Research interests</h2>
+<p>I'm broadly interested in machine learning and natural language processing, and in developing models with deeper, safer, and more versatile intelligence. Some problems I think are especially pressing right now:</p>
+<ul class="topics">
+  <li><b>Learning more from less and more:</b> People learn a lot from a little, because we learn in many ways (rereading, asking questions, working things out, etc.) and from many sources (feedback, advice, conversation, etc.). How can models learn in more flexible, data-efficient ways?</li>
+  <li><b>Seeking out knowledge:</b> Agents are entering real-world loops where feedback is messy or costly, such as human judgment or experimental results. How can they choose wisely what knowledge to seek?</li>
+  <li><b>Measuring and countering harmful behavior:</b> As capable models enter high-stakes processes, their propensity for harmful behavior remains insufficiently understood. How can we develop a predictive science of safety that lets us confidently measure, forecast, and engineer against unsafe behavior?</li>
+</ul>
+<p>I'm always excited to hear about other problems, too!</p>
+</section>
+
+<section id="publications">
+<h2>Publications</h2>
+<article class="paper">
+    <a class="fig" href="https://arxiv.org/abs/2612.05253" tabindex="-1" aria-hidden="true"><img src="/assets/trip.png" alt="Diagram: a thinker writes a thought about what comes next, and a predictor uses it to predict the text"></a>
+    <div>
+      <h3><a href="https://arxiv.org/abs/2612.05253">Thoughtful Prediction for Data‑Efficient Pretraining (TRIP)</a></h3>
+      <p class="who"><b>Jack Hsieh</b>*, Neil Band*, Tengyu Ma, Tatsunori Hashimoto</p>
+      <p class="where">arXiv, 2026</p>
+      <p class="sum">Language models usually spend the same fixed effort on every word they read during pretraining. TRIP trains a model to stop and think about what comes next, so it learns more from the same text.</p>
+      <details><summary>Quick summary</summary><div class="more">
+        <p>LLM pretraining <a href="https://arxiv.org/abs/2211.04325">may soon be constrained by data</a>, which calls for algorithms that learn more from limited corpora. Can we use and improve chain-of-thought during pretraining to do better on the pretraining objective itself?</p>
+        <p>We introduce <b>TRIP</b>, a pretraining algorithm that reasons before predicting. It alternates between reasoning to learn, through <b>pretraining with thoughts</b>, and learning to reason, through <b>log-likelihood RL</b>.</p>
+        <p>We find TRIP is 2.3x more data-efficient than standard CPT at 4B parameters, and 3x at 8B. We also find that warmstarting, by first pretraining with thoughts, is key to stabilizing RL on general text, where prior works report collapse.</p>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="paper">
+    <a class="fig" href="https://openreview.net/pdf?id=jNGTAyaRNY" tabindex="-1" aria-hidden="true"><img src="/assets/two-tickets.png" alt="Diagram: a qualified applicant using a free model is rejected while an unqualified applicant using a premium model passes"></a>
+    <div>
+      <h3><a href="https://openreview.net/pdf?id=jNGTAyaRNY">Two Tickets are Better than One: Fair and Accurate Hiring Under Strategic LLM Manipulations</a></h3>
+      <p class="who">Lee Cohen, Connie Hong, <b>Jack Hsieh</b>, Judy Hanwen Shen†</p>
+      <p class="where">ICML 2025</p>
+      <p class="sum">When some applicants have access to better LLMs than others, hiring gets less fair and less accurate. We measure, analyze, and intervene against this disparity.</p>
+      <details><summary>Quick summary</summary><div class="more">
+        <p>The strongest LLMs <a href="https://claude.com/pricing">are not cheap to access</a>, so not every applicant can use them to edit their application materials. This leads to unfair disparities, where a socioeconomically disadvantaged applicant does worse than an equally qualified applicant who uses the best models.</p>
+        <p>We build an experimental testbed to simulate this hiring process, and find that unequal LLM access leads to less fair and less accurate hiring. Based on these observations, we develop a bespoke theoretical framework — building on <a href="https://arxiv.org/abs/1506.06980">strategic classification</a> — that explains and unifies them.</p>
+        <p>We introduce the <b>Two-Ticket Scheme</b>, an employer-side intervention where the employer runs its own LLM on each submitted application and considers both the original and edited versions. We show that it improves hiring accuracy and fairness, both in our experimental setting and with theoretical guarantees.</p>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="paper">
+    <a class="fig" href="https://math.colgate.edu/~integers/aa78/aa78.pdf" tabindex="-1" aria-hidden="true"><img src="/assets/a-numbers.png" alt="Figure 2 of the paper: lattice points in a triangle, with a ragged staircase boundary along one side"></a>
+    <div>
+      <h3><a href="https://math.colgate.edu/~integers/aa78/aa78.pdf">Higher <i>a</i>-Numbers in <b>Z</b><sub><i>p</i></sub>-Towers via Counting Lattice Points</a></h3>
+      <p class="who">Jeremy Booher, <b>Jack Hsieh</b>, Rakesh Rivera, Vincent Tran, James Upton, Carol Wu†</p>
+      <p class="where"><i>Integers</i>, 2026</p>
+      <p class="sum">Iwasawa theory studies how number-theoretic objects grow as you ascend an infinite tower of number systems. We prove a conjectured analogue for curves, by counting lattice points in the plane.</p>
+      <details><summary>Quick summary</summary><div class="more">
+        <p>Iwasawa theory studies how the "size" of certain number-theoretic objects changes as you repeatedly extend a number system, ascending an infinite tower of larger systems. A similar approach applies to function fields, which are analogous systems built from curves. For these, instead of a single size, you can track a sequence of sizes called the <a href="https://arxiv.org/abs/2107.12555"><b>higher <i>a</i>-numbers</b></a>, which capture more information about the curve.</p>
+        <p>For a natural family of towers, <a href="https://arxiv.org/abs/2407.13966">Booher et al.</a> express each higher <i>a</i>-number as the number of lattice points in a region of the plane. The region is defined in an irregular, number-theoretic way, which makes the count difficult to analyze.</p>
+        <p>In this work, we use number-theoretic and combinatorial techniques to evaluate this count exactly. The basic idea is to rewrite the higher <i>a</i>-numbers as a sum of a strange but simple number-theoretic function δ, prove that δ is periodic, and carefully analyze its sums.</p>
+        <p>We thereby prove the conjecture that higher <i>a</i>-numbers also follow a precise, regular law when ascending the tower, similar to the classical results of Iwasawa theory. We also find formulas for the coefficients, and bound the period to within a factor of 2.</p>
+      </div></details>
+    </div>
+  </article>
+<p class="key">* equal contribution &nbsp; † authors listed alphabetically</p>
+</section>
+
+<section id="miscellany">
+<h2>Miscellany</h2>
+<p>Some of my favorite...</p>
+<ul>
+  <li><a href="/miscellany/wikipedia/">Wikipedia pages</a></li>
+  <li><a href="/miscellany/art/">Pieces of art</a></li>
+</ul>
+</section>
+</main>
 </body>
 </html>

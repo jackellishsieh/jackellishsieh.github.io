@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favorite Wikipedia pages | Jack Hsieh</title>
+<meta name="description" content="Some of Jack Hsieh's favorite Wikipedia pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Jack Hsieh</a><a href="/#miscellany">Miscellany</a></nav>
+<h1>Some of my favorite... Wikipedia pages</h1>
+<ul class="list" id="wiki">
+  <li><a href="https://en.wikipedia.org/wiki/Gettier_problem">Gettier problem</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Mondegreen">Mondegreen</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Garden-path_sentence">Garden-path sentence</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Long-term_nuclear_waste_warning_messages">Long-term nuclear waste warning messages</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Order_of_the_Occult_Hand">Order of the Occult Hand</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Psychophysics">Psychophysics</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Norton%27s_dome">Norton's dome</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Eggplant_run">Eggplant run</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/A_Pickle_for_the_Knowing_Ones">A Pickle for the Knowing Ones</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/FRACTRAN">FRACTRAN</a></li>
+</ul>
+</main>
+<script>
+// A new random order on every visit.
+const list = document.getElementById("wiki"), items = [...list.children];
+for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+list.append(...items);
+</script>
+</body>
+</html>
